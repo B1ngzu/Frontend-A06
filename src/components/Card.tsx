@@ -1,12 +1,17 @@
+'use client'
+
 import Image from "next/image";
 import InteractiveCard from "./InteractiveCard";
+import { Rating } from "@mui/material";
 
 interface CardProps {
   venueName: string;
   imgSrc: string;
+  rating: number;
+  onRatingChange: (rating: number) => void;
 }
 
-export default function Card({ venueName, imgSrc }: CardProps) {
+export default function Card({ venueName, imgSrc, rating, onRatingChange }: CardProps) {
   return (
     <InteractiveCard>
       <Image
@@ -18,6 +23,13 @@ export default function Card({ venueName, imgSrc }: CardProps) {
       />
       <div className="p-4">
         <h3 className="text-lg font-bold text-blue-600">{venueName}</h3>
+        <Rating
+          id={venueName}
+          name={venueName}
+          data-testid={`${venueName} Rating`}
+          value={rating}
+          onChange={(_, newValue) => onRatingChange(newValue ?? 0)}
+        />
       </div>
     </InteractiveCard>
   );
