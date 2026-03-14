@@ -5,20 +5,22 @@ import DateReserve from '@/components/DateReserve'
 
 export default function BookingPage() {
   return (
-    <main className="p-6">
+    <main className="p-6 max-w-2xl mx-auto mt-10">
       <h1 className="text-3xl font-bold">Venue Booking</h1>
-      <form>
+      <form className="flex flex-col gap-4 mt-4 w-fit">
         <TextField
           name="Name-Lastname"
           label="Name-Lastname"
           variant="standard"
+          className="w-80"
         />
         <TextField
           name="Contact-Number"
           label="Contact-Number"
           variant="standard"
+          className="w-80"
         />
-        <FormControl variant="standard">
+        <FormControl variant="standard" className="w-80">
           <InputLabel id="venue-label">Venue</InputLabel>
           <Select id="venue" labelId="venue-label">
             <MenuItem value="Bloom">The Bloom Pavilion</MenuItem>
@@ -27,7 +29,12 @@ export default function BookingPage() {
           </Select>
         </FormControl>
         <DateReserve />
-        <button name="Book Venue">Book Venue</button>
+        <button
+          name="Book Venue"
+          className="w-80 py-2 bg-black text-white font-semibold rounded hover:bg-gray-800 transition-colors"
+        >
+          Book Venue
+        </button>
       </form>
     </main>
   )
